@@ -159,3 +159,6 @@ It also warns users when their spending approaches or exceeds their monthly budg
 ## 👨‍💻 Author
 
 Arun
+## 📸 Dashboard Preview
+
+![Student Expense Tracker Dashboard](screenshots/student-expense-tracker-dashboard.png)
