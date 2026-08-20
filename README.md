@@ -1,6 +1,29 @@
 # 💰 Student Expense Tracker
 
-A web-based Student Expense Tracker built using Python and Flask that helps students record, manage, analyze, and control their monthly expenses.
+A web-based personal finance management application designed to help students track expenses, manage monthly budgets, analyze spending patterns, and receive personalized suggestions for reducing unnecessary expenses.
+
+> **Project Domain:** Personal Finance Management  
+> **Technology Domain:** Web Development
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| SQLite | Database management |
+| HTML | Page structure |
+| CSS | User interface and styling |
+| JavaScript | Client-side functionality |
+| Chart.js | Expense data visualization |
+
+## ✨ Key Highlights
+
+- 📊 **Monthly Spending Analysis** — analyzes expenses for the current month.
+- 💰 **Budget Management** — tracks monthly budget and remaining amount.
+- 🧠 **Smart Suggestions** — identifies the highest spending category and provides reduction tips.
+- 📈 **Visual Analytics** — displays category-wise spending using a doughnut chart.
+- 🔎 **Expense Search & Filtering** — quickly find expenses by name or category.
+- ✏️ **Expense Management** — add, edit, and delete expense records.
 
 ## 🚀 Features
 
