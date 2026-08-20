@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Expense Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Dashboard Header -->
+
+        <h1>💰 Student Expense Dashboard</h1>
+
+        <p class="current-month">
+            📅 {{ month_name }} — Monthly Analysis
+        </p>
+
+
+        <!-- Monthly Budget -->
+
+        <div class="budget-card">
+
+            <h2>💰 Set Monthly Budget</h2>
+
+            <form method="POST" action="/set-budget">
+
+                <input
+                    type="number"
+                    name="budget"
+                    placeholder="Enter monthly budget"
+                    step="0.01"
+                    min="0"
+                    required
+                >
+
+                <button type="submit">
+                    Set Budget
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Budget Information -->
+
+        <div class="budget-info">
+
+            <div class="budget-box">
+
+                <h3>Monthly Budget</h3>
+
+                <p>
+                    ₹{{ "%.2f"|format(budget) }}
+                </p>
+
+            </div>
+
+
+            <div class="budget-box">
+
+                <h3>Total Spent</h3>
+
+                <p>
+                    ₹{{ "%.2f"|format(total) }}
+                </p>
+
+            </div>
+
+
+            <div class="budget-box">
+
+                <h3>Remaining</h3>
+
+                <p class="{% if remaining < 0 %}negative-amount{% endif %}">
+                    ₹{{ "%.2f"|format(remaining) }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Smart Suggestion -->
+
+        <div class="suggestion-card">
+
+            <h2>💡 Smart Spending Suggestion</h2>
+
+            <p>
+                {{ suggestion }}
+            </p>
+
+        </div>
+
+
+        <!-- Category Spending -->
+
+        <h2>📊 Spending by Category</h2>
+
+        <div class="category-list">
+
+            {% for category, amount in category_data %}
+
+            <div class="category-card">
+
+                <span class="category-name">
+                    {{ category }}
+                </span>
+
+                <span class="category-amount">
+                    ₹{{ "%.2f"|format(amount) }}
+                </span>
+
+            </div>
+
+            {% else %}
+
+            <div class="category-card">
+
+                <span class="category-name">
+                    No expenses this month
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Spending Chart -->
+
+        <h2 class="chart-title">
+            🍩 Spending Distribution
+        </h2>
+
+        <div class="chart-container">
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <div class="dashboard-buttons">
+
+            <a href="/" class="back-button">
+                ➕ Add Expense
+            </a>
+
+            <a href="/expenses" class="back-button">
+                📋 Expense History
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const categories = [
+            {% for category, amount in category_data %}
+                "{{ category }}",
+            {% endfor %}
+        ];
+
+
+        const amounts = [
+            {% for category, amount in category_data %}
+                {{ amount }},
+            {% endfor %}
+        ];
+
+
+        const ctx = document.getElementById("expenseChart");
+
+
+        if (categories.length > 0) {
+
+            new Chart(ctx, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: categories,
+
+                    datasets: [{
+                        label: "Monthly Expenses",
+                        data: amounts
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom"
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
